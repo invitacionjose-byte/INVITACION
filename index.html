@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Invitación 40 Aniversario</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- PRIMERA SECCIÓN: estilo fiesta con globos -->
+  <section class="seccion-fiesta animar-scroll">
+    <img src="img/globos.png" alt="Globos 40 años" class="imagen-fiesta animar-scroll"/>
+    
+    <div class="mensaje-centrado animar-scroll">
+      <p style="text-align: center;">
+        La vida comienza a <br>
+        los 40, lo anterior fue <br>
+        solamente práctica.
+      </p>
+    </div>
+
+    <img src="img/pastel.png" alt="Pastel 40 años" class="imagen-fiesta animar-scroll"/>
+  </section>
+
+  <!-- SEGUNDA SECCIÓN: elegante y dorada -->
+  <section class="invitacion animar-scroll">
+
+    <div class="decoracion-superior animar-scroll"></div>
+
+    <h1 class="nombre animar-texto animar-scroll">José Cándido Hernández Argüelles</h1>
+    <p class="subtitulo fade-in animar-scroll">Aniversario</p>
+
+    <div class="numero-edad resplandor animar-scroll">
+      <span>40</span>
+    </div>
+
+    <p class="fecha animar-texto animar-scroll">25 de octubre del 2025</p>
+    <p class="hora animar-scroll">A las 20:00 horas</p>
+
+    <p class="mensaje fade-in-delayed animar-scroll">
+      Mi día llegó, y qué alegría de poder festejar con los míos,<br>
+      para dar gracias a Dios por un año más de vida.
+    </p>
+
+    <div class="decoracion-inferior animar-scroll"></div>
+  </section>
+
+  <!-- SECCIÓN CUENTA REGRESIVA -->
+  <section class="cuenta-regresiva animar-scroll">
+    <h2>PARA EL GRAN DÍA FALTAN:</h2>
+    <div id="contador">
+      <div><span id="dias">00</span><p>días</p></div>
+      <div><span id="horas">00</span><p>horas</p></div>
+      <div><span id="minutos">00</span><p>minutos</p></div>
+      <div><span id="segundos">00</span><p>segundos</p></div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN UBICACIÓN -->
+  <section class="ubicacion animar-scroll">
+    <h2>¿DÓNDE?</h2>
+    <img src="img/lugar.png" alt="Lugar del evento" class="imagen-ubicacion animar-scroll"/>
+    <p class="direccion animar-scroll">Salón de Eventos Miramar, Av Juventino Rosas 1223, Maria de la Piedad, 96410 Coatzacoalcos, Ver.</p>
+    <a href="https://maps.app.goo.gl/Ke5Ax15vDZvcY9w97" target="_blank" class="boton-ubicacion animar-scroll">Ver ubicación</a>
+  </section>
+
+  <!-- SECCIÓN CONFIRMACIÓN -->
+  <section class="confirmacion animar-scroll">
+    <h2 class="animar-scroll">CONFIRMACIÓN DE ASISTENCIA</h2>
+    <p class="nombre-invitado animar-scroll">JOSE CANDIDO</p>
+    <div class="botones-asistencia animar-scroll">
+      <a href="https://wa.me/529211234920?text=Hola%2C%20José%20Cándido%20dice%20SÍ%20ASISTIRÉ" target="_blank" class="boton-si">SÍ, ASISTIRÉ</a>
+      <a href="https://wa.me/529211234920?text=Hola%2C%20José%20Cándido%20dice%20NO%20ASISTIRÉ" target="_blank" class="boton-no">NO ASISTIRÉ</a>
+    </div>
+  </section>
+
+  <!-- SECCIÓN REGALO -->
+  <section class="regalo animar-scroll">
+    <h2 class="animar-scroll">SUGERENCIA DE REGALO</h2>
+    <div class="contenido-regalo animar-scroll">
+      <img src="img/regalo.png" alt="Icono regalo" class="icono-regalo animar-scroll"/>
+      <p>Su presencia y buenos deseos son suficientes para mí,<br>
+      y en caso de que deseen hacerme un obsequio, pueden traerlo.</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN MENSAJE FINAL -->
+  <section class="mensaje-final-elegante animar-scroll">
+    <div class="decoracion-final-superior animar-scroll"></div>
+    <p class="brindis animar-scroll">
+      Brindo por la salud que tengo y también por mi familia y amigos.<br>
+      ¡Gracias por asistir!
+    </p>
+    <p class="nombre-final animar-scroll">JOSE CANDIDO</p>
+    <p class="cumpleanos animar-scroll">Mi Cumpleaños #40</p>
+    <div class="decoracion-final-inferior animar-scroll"></div>
+  </section>
+
+  <!-- SCRIPT CUENTA REGRESIVA -->
+  <script>
+    const fechaEvento = new Date("Oct 25, 2025 20:00:00").getTime();
+
+    const intervalo = setInterval(() => {
+      const ahora = new Date().getTime();
+      const diferencia = fechaEvento - ahora;
+
+      if (diferencia <= 0) {
+        clearInterval(intervalo);
+        document.getElementById("contador").innerHTML = "<p>¡Llegó el gran día! 🎉</p>";
+        return;
+      }
+
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+      document.getElementById("dias").innerText = dias;
+      document.getElementById("horas").innerText = horas;
+      document.getElementById("minutos").innerText = minutos;
+      document.getElementById("segundos").innerText = segundos;
+    }, 1000);
+  </script>
+
+  <!-- SCRIPT ANIMACIÓN SCROLL -->
+  <script>
+    const elementosAnimar = document.querySelectorAll('.animar-scroll');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('activo');
+        }
+      });
+    }, { threshold: 0.3 });
+
+    elementosAnimar.forEach(el => observer.observe(el));
+  </script>
+
+<audio id="musica" autoplay loop muted>
+  <source src="idilio.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const musica = document.getElementById('musica');
+
+document.body.addEventListener('click', () => {
+  musica.muted = false;
+  musica.play();
+}, { once: true });
+</script>
+
+
+
+</body>
+</html>
